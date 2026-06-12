@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────── Design tokens ─────────────────────────
+   Daybreak (light) — warm paper, deep pine, cedar ember.
+   Nightfall (dark) — charred green, campfire accents.            */
+:root {
+  --c-bg: 244 241 232;        /* #F4F1E8 warm paper            */
+  --c-surface: 252 251 247;   /* #FCFBF7 card                  */
+  --c-sunken: 236 232 221;    /* #ECE8DD inset wells           */
+  --c-line: 226 220 206;      /* #E2DCCE warm hairline         */
+  --c-ink: 30 41 34;          /* #1E2922 pine ink              */
+  --c-dim: 100 112 100;       /* #647064 muted                 */
+  --c-faint: 145 155 142;     /* #919B8E whispers              */
+  --c-pine: 30 91 69;         /* #1E5B45 primary               */
+  --c-pine-deep: 21 68 51;    /* #154433 pressed               */
+  --c-ember: 199 91 38;       /* #C75B26 cedar ember           */
+  --c-lake: 53 116 144;       /* #357490 lake blue             */
+  --c-gold: 178 132 38;       /* #B28426 lantern gold          */
+  --c-danger: 178 64 46;      /* #B2402E clay red              */
+}
+.dark {
+  --c-bg: 14 20 17;           /* #0E1411                       */
+  --c-surface: 23 31 26;      /* #171F1A                       */
+  --c-sunken: 17 24 20;       /* #111814                       */
+  --c-line: 44 57 48;         /* #2C3930                       */
+  --c-ink: 230 236 228;       /* #E6ECE4                       */
+  --c-dim: 148 161 149;       /* #94A195                       */
+  --c-faint: 106 119 108;     /* #6A776C                       */
+  --c-pine: 92 168 131;       /* #5CA883                       */
+  --c-pine-deep: 122 192 158; /* #7AC09E                       */
+  --c-ember: 226 126 73;      /* #E27E49                       */
+  --c-lake: 105 173 201;      /* #69ADC9                       */
+  --c-gold: 212 173 92;       /* #D4AD5C                       */
+  --c-danger: 219 113 95;     /* #DB715F                       */
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: 'ss01' on;
+    overscroll-behavior-y: none;
+  }
+  ::selection {
+    @apply bg-pine/20;
+  }
+  /* Warm, quiet scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--c-line)) transparent;
+  }
+  *::-webkit-scrollbar { width: 8px; height: 8px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-line));
+    border-radius: 99px;
+  }
+  *::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-faint)); }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-pine) / 0.75);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+  .dark input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  .text-balance { text-wrap: balance; }
+
+  /* Field-log label: the mono uppercase whisper used across the app */
+  .fieldnote {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-faint;
+  }
+
+  /* Paper grain — barely-there texture. Host must be positioned. */
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+/* Drag state: while a card is being carried, lock text selection app-wide */
+body.is-dragging,
+body.is-dragging * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+body.is-dragging { cursor: grabbing; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise, .animate-fade-in, .animate-shimmer, .animate-pulse-dot {
+    animation: none !important;
+  }
+}

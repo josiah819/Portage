@@ -1,0 +1,11 @@
+# Normalize line endings — repo stores LF, checks out LF on Linux (the Docker host).
+* text=auto eol=lf
+
+# Windows-only helper keeps CRLF
+*.ps1 text eol=crlf
+
+# Binary assets — never touch
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary

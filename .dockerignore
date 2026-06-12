@@ -1,0 +1,10 @@
+node_modules
+dist
+legacy
+.git
+.env
+*.md
+.vscode
+.idea
+Thumbs.db
+.DS_Store

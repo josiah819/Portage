@@ -1,0 +1,26 @@
+{
+  "id": "portage-muskoka-woods",
+  "name": "Portage — Muskoka Woods",
+  "short_name": "Portage",
+  "description": "People development and camp operations for Muskoka Woods — 1:1s, goals, kudos, surveys, learning, locations and tasks, carried from someday to done.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F1E8",
+  "theme_color": "#F4F1E8",
+  "lang": "en",
+  "categories": ["productivity", "business"],
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Weekly Pulse", "short_name": "Pulse", "url": "/?view=dashboard", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "My 1:1s", "short_name": "1:1s", "url": "/?view=meetings", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Give Kudos", "short_name": "Kudos", "url": "/?view=recognition", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ops Board", "short_name": "Board", "url": "/?view=board", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

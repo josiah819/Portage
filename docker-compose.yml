@@ -1,0 +1,68 @@
+# Portage — self-hosted people development + camp ops for Muskoka Woods
+#
+# Plugs into a shared Caddy reverse proxy over the external `web` network.
+# No host ports are published — the proxy reaches the app on the Docker network.
+#
+#   docker network create web        # once, if it doesn't exist yet
+#   docker compose up -d --build
+#   → https://portage.10.0.12.189.nip.io   (served by the shared proxy)
+#
+# Designed for Docker inside a Proxmox LXC (enable nesting + keyctl on the LXC).
+
+name: portage
+
+services:
+  # Public web service — Express serves the API and the built PWA on :8080.
+  # Joined to `internal` (to reach the db) and `web` (so the proxy can reach it).
+  app:
+    build: .
+    container_name: portage-app
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      TZ: ${TZ:-America/Toronto}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:-portage}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-please}
+      POSTGRES_DB: ${POSTGRES_DB:-portage}
+      DEMO_LOGINS: ${DEMO_LOGINS:-true}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-woods2026}
+      SEED_DEMO: ${SEED_DEMO:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - internal
+      - web
+    labels:
+      caddy: portage.10.0.12.189.nip.io
+      caddy.reverse_proxy: "{{upstreams 8080}}"
+
+  # PostgreSQL — internal network only, never exposed to the proxy or the host.
+  db:
+    image: postgres:16-alpine
+    container_name: portage-db
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-America/Toronto}
+      POSTGRES_USER: ${POSTGRES_USER:-portage}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-please}
+      POSTGRES_DB: ${POSTGRES_DB:-portage}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-portage} -d ${POSTGRES_DB:-portage}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  pgdata:
+
+networks:
+  internal:
+  web:
+    external: true

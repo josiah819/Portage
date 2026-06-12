@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.local
+.DS_Store
+Thumbs.db
+
+# Editor / harness tooling
+.claude/
+.vscode/
+.idea/
